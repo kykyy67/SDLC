@@ -52,3 +52,12 @@ README.md  единая навигация по проекту
 Документы ЛР4 описывают будущую разработку. Протокол не выдаётся за новую переписку; подробности загрузки и критериев приёмки, отсутствовавшие в исходном плане, обозначены как проектные уточнения. Приёмочные сценарии ещё не запускались на приложении.
 
 [Репозиторий на GitHub](https://github.com/kykyy67/SDLC).
+
+## UML-диаграммы ЛР5
+
+| Диаграмма | Изображение | Исходник PlantUML |
+|---|---|---|
+| Варианты использования TuneBox | [SVG](images/tunebox-use-cases.svg) | [PUML](images/tunebox-use-cases.puml) |
+| Активность импорта треков | [SVG](images/tunebox-activity-import.svg) | [PUML](images/tunebox-activity-import.puml) |
+| Состояния сеанса импорта | [SVG](images/tunebox-states-import.svg) | [PUML](images/tunebox-states-import.puml) |
+| Последовательность импорта | [SVG](images/tunebox-sequence-import.svg) | [PUML](images/tunebox-sequence-import.puml) |

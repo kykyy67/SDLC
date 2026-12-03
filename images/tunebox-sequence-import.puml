@@ -1,0 +1,60 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName GOST type B
+skinparam defaultFontSize 16
+skinparam backgroundColor white
+skinparam ArrowColor black
+skinparam roundcorner 0
+hide footbox
+autonumber
+actor "Пользователь" as U
+boundary "Диалог" as UI
+control "ImportService" as S
+entity "AudioTagReader" as R
+database "Репозиторий" as DB
+U -> UI : Выбрать папку
+UI ->> S : scan(folder)
+activate S
+S -> DB : loadSnapshot()
+DB --> S : snapshot, revision
+alt Корневая папка недоступна
+ S -->> UI : ошибка доступа, завершить сеанс
+else Папка доступна
+loop Для каждого файла, пока нет отмены
+ S -> R : read(path)
+ R --> S : метаданные или ошибка
+ S -> S : проверить дубликаты
+opt Отмена во время сканирования
+ U -> UI : Отменить
+ UI ->> S : cancel()
+ S -> S : отбросить кандидатов
+end
+end
+S -->> UI : результат (кандидаты или отмена), ошибки, revision
+deactivate S
+note over UI : Результат публикуется в JavaFX-потоке
+alt Пользователь отменил сканирование или предпросмотр
+ U -> UI : Отменить
+ UI -> UI : удалить предпросмотр
+else Подтверждение
+ loop Подтверждение; повтор только после конфликта ревизии
+ U -> UI : Подтвердить выбор
+ UI ->> S : commit(selection, revision)
+ activate S
+ S -> DB : saveIfRevisionMatches(snapshot, revision)
+ alt Ревизия совпала и запись успешна
+  DB --> S : новый снимок
+  S -->> UI : обновить коллекцию
+ else Конфликт ревизии
+  DB --> S : конфликт
+  S -->> UI : пересчитать предпросмотр
+ else Ошибка записи
+  DB --> S : ошибка, старый снимок сохранён
+  S -->> UI : показать ошибку
+ end
+ deactivate S
+ end
+end
+end
+@enduml
