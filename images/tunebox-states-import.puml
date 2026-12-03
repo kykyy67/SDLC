@@ -1,0 +1,36 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName GOST type B
+skinparam defaultFontSize 16
+skinparam backgroundColor white
+skinparam ArrowColor black
+skinparam roundcorner 0
+skinparam linetype ortho
+hide empty description
+state "Ожидание" as Idle
+state "Сканирование" as Scan
+state "Предпросмотр" as Preview
+state "Сохранение" as Save
+state "Завершено" as Done
+state "Отменено" as Cancel
+state "Ошибка" as Failed
+[*] --> Idle
+Idle --> Scan : выбрать папку
+Scan --> Preview : сканирование завершено
+Scan --> Cancel : отменить / удалить кандидатов
+Scan --> Failed : ошибка корневой папки
+Preview --> Preview : подтвердить [ревизия изменилась] / пересчитать кандидатов
+Preview --> Save : подтвердить [ревизия актуальна]
+Preview --> Cancel : отменить / удалить кандидатов
+Save --> Done : запись успешна / опубликовать снимок
+Save --> Failed : запись не выполнена / оставить старый снимок
+Done --> [*] : закрыть
+Cancel --> [*] : закрыть
+Failed --> [*] : закрыть
+note right of Save
+ Отмена в ходе фиксации недоступна.
+ Ошибка отдельного MP3 не прерывает
+ состояние «Сканирование».
+end note
+@enduml
