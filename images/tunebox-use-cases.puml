@@ -6,21 +6,20 @@ skinparam defaultFontSize 16
 skinparam backgroundColor white
 skinparam ArrowColor black
 skinparam roundcorner 0
-skinparam linetype ortho
 left to right direction
 actor "Пользователь" as User
 rectangle "TuneBox" {
- usecase "UC-01\nУправлять плейлистами" as P
- usecase "UC-02\nРедактировать треки" as T
- usecase "UC-03\nНайти треки" as F
- usecase "UC-04\nЭкспортировать плейлист" as E
- usecase "UC-05\nВыполнить пакетную операцию" as B
- usecase "UC-06\nДобавить треки из папки" as I
+ usecase "Управлять плейлистами" as P
+ usecase "Редактировать треки" as T
+ usecase "Найти треки" as F
+ usecase "Экспортировать плейлист" as E
+ usecase "Выполнить пакетную операцию" as B
+ usecase "Добавить треки из папки" as I
 }
-User --> P
-User --> T
-User --> F
-User --> E
-User --> B
-User --> I
+User -- P
+User -- T
+User -- F
+User -- E
+User -- B
+User -- I
 @enduml
