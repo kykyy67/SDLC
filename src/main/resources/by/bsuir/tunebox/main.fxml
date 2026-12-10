@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="by.bsuir.tunebox.MainController" spacing="16">
+  <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+  <Label text="TuneBox" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+  <Label text="Мои плейлисты" style="-fx-font-size: 18;"/>
+  <VBox fx:id="actions" spacing="12" VBox.vgrow="ALWAYS" disable="true">
+    <ListView fx:id="playlists" VBox.vgrow="ALWAYS"/>
+    <HBox spacing="10">
+      <Button text="Создать" onAction="#create"/>
+      <Button fx:id="renameButton" text="Переименовать" onAction="#rename"/>
+      <Button fx:id="deleteButton" text="Удалить" onAction="#delete"/>
+    </HBox>
+  </VBox>
+  <Label fx:id="status" text="Загрузка…"/>
+  <Label text="Учебный прототип: управление плейлистами. Работа с треками появится позже." wrapText="true"/>
+</VBox>

@@ -1,0 +1,28 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName GOST type B
+skinparam componentStyle uml2
+title Диаграмма компонентов TuneBox
+package "Интерфейс JavaFX" <<subsystem>> {
+ [Панель плейлистов] as P
+ [Диалог импорта] as I
+ [Диалог экспорта] as E
+}
+package "Прикладной слой" <<subsystem>> {
+ [PlaylistService] as PS
+ [ImportService] as IS
+ [ExportService] as ES
+}
+package "Адаптеры" <<subsystem>> {
+ [Репозиторий JSON] as R
+ [Считыватель ID3] as A
+ [Запись M3U / JSON] as W
+}
+PS -le0)- P : Управление
+IS -le0)- I : Импорт
+ES -le0)- E : Экспорт
+R -le0)- PS : CollectionRepository
+A -le0)- IS : AudioTagReader
+W -le0)- ES : Файловая запись
+@enduml

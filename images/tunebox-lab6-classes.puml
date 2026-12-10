@@ -1,0 +1,74 @@
+@startuml
+skinparam monochrome true
+skinparam dpi 160
+skinparam BackgroundColor white
+skinparam defaultBackgroundColor white
+skinparam classBackgroundColor white
+skinparam nodeBackgroundColor white
+skinparam artifactBackgroundColor white
+skinparam nodesep 42
+skinparam ranksep 44
+skinparam shadowing false
+skinparam defaultFontName GOST type B
+skinparam defaultFontSize 16
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+title Диаграмма классов - TuneBox
+hide circle
+hide empty members
+skinparam linetype polyline
+class CollectionSnapshot {
+ - schemaVersion : int
+ - revision : long
+ + findTrack(id : UUID) : Track
+}
+class Playlist {
+ - id : UUID
+ - name : String
+ + rename(name : String) : void
+}
+class Track {
+ - id : UUID
+ - title : String
+ - artist : String
+ - album : String
+ - genre : String
+ - durationSeconds : int
+ - path : Path [0..1]
+}
+class ImportService {
+ + scan(folder : Path) : ScanPreview
+ + cancel() : void
+ + commit(selection : Set<Path>, revision : long) : CommitResult
+}
+class PlaylistService {
+ + create(name : String) : Playlist
+ + rename(id : UUID, name : String) : void
+ + delete(id : UUID) : void
+}
+interface CollectionRepository {
+ + loadSnapshot() : CollectionSnapshot
+ + saveIfRevisionMatches(s : CollectionSnapshot, rev : long) : CommitResult
+}
+interface AudioTagReader {
+ + read(path : Path) : TagReadResult
+}
+class JsonCollectionRepository {
+ - file : Path
+ - writeAtomically(data : CollectionSnapshot) : void
+}
+enum CommitResult {
+ SAVED
+ CONFLICT
+ WRITE_FAILED
+}
+PlaylistService ..> CollectionRepository
+ImportService ..> AudioTagReader
+ImportService ..> CollectionRepository
+CollectionRepository <|.. JsonCollectionRepository
+CollectionRepository ..> CollectionSnapshot
+CollectionRepository ..> CommitResult
+CollectionSnapshot "1" *-- "0..*" Playlist : подборки
+CollectionSnapshot "1" *-- "0..*" Track : каталог
+Playlist "0..*" --> "0..*" Track : {ordered, unique}
+@enduml
