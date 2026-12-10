@@ -2,22 +2,27 @@
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName GOST type B
-skinparam defaultFontSize 16
-skinparam roundcorner 0
-skinparam nodesep 42
-skinparam ranksep 110
-title Диаграмма компонентов - TuneBox
+skinparam componentStyle uml2
+title Диаграмма компонентов TuneBox
 package "Интерфейс JavaFX" <<subsystem>> {
- component "Главное окно и\nдиалог импорта" as Window
+ [Панель плейлистов] as P
+ [Диалог импорта] as I
+ [Диалог экспорта] as E
 }
 package "Прикладной слой" <<subsystem>> {
- component "Сервисы плейлистов, треков,\nпоиска, импорта и экспорта" as Services
+ [PlaylistService] as PS
+ [ImportService] as IS
+ [ExportService] as ES
 }
-package "Файловые адаптеры" <<subsystem>> {
- component "Репозиторий JSON" as Repo
- component "Чтение тегов ID3" as Reader
+package "Адаптеры" <<subsystem>> {
+ [Репозиторий JSON] as R
+ [Считыватель ID3] as A
+ [Запись M3U / JSON] as W
 }
-Services -le0)- Window : команды приложения
-Repo -le0)- Services : CollectionRepository
-Reader -le0)- Services : AudioTagReader
+PS -le0)- P : Управление
+IS -le0)- I : Импорт
+ES -le0)- E : Экспорт
+R -le0)- PS : CollectionRepository
+A -le0)- IS : AudioTagReader
+W -le0)- ES : Файловая запись
 @enduml

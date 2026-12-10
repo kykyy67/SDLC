@@ -1,5 +1,13 @@
 @startuml
 skinparam monochrome true
+skinparam dpi 160
+skinparam BackgroundColor white
+skinparam defaultBackgroundColor white
+skinparam classBackgroundColor white
+skinparam nodeBackgroundColor white
+skinparam artifactBackgroundColor white
+skinparam nodesep 42
+skinparam ranksep 44
 skinparam shadowing false
 skinparam defaultFontName GOST type B
 skinparam defaultFontSize 16
@@ -8,6 +16,7 @@ skinparam roundcorner 0
 title Диаграмма классов - TuneBox
 hide circle
 hide empty members
+skinparam linetype polyline
 class CollectionSnapshot {
  - schemaVersion : int
  - revision : long
@@ -39,12 +48,15 @@ class PlaylistService {
 }
 interface CollectionRepository {
  + loadSnapshot() : CollectionSnapshot
- + saveIfRevisionMatches(snapshot : CollectionSnapshot, revision : long) : CommitResult
+ + saveIfRevisionMatches(s : CollectionSnapshot, rev : long) : CommitResult
 }
 interface AudioTagReader {
  + read(path : Path) : TagReadResult
 }
-class JsonCollectionRepository
+class JsonCollectionRepository {
+ - file : Path
+ - writeAtomically(data : CollectionSnapshot) : void
+}
 enum CommitResult {
  SAVED
  CONFLICT
