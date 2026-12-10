@@ -1,0 +1,25 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName GOST type B
+skinparam defaultFontSize 16
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+title Диаграмма развёртывания - TuneBox
+left to right direction
+node "Компьютер пользователя" as PC <<device>> {
+ node "Windows / Linux" as OS <<executionEnvironment>> {
+  node "Java 17 + JavaFX" as JVM <<executionEnvironment>> {
+   artifact "tunebox.jar" as Jar
+  }
+  node "Локальная файловая система" as FS <<storage>> {
+   artifact "collection.json" as JSON
+   artifact "Аудиофайлы MP3" as MP3
+   artifact "Экспорт M3U / JSON" as Export
+  }
+ }
+}
+Jar ..> JSON : чтение / запись
+Jar ..> MP3 : чтение ID3
+Jar ..> Export : запись
+@enduml

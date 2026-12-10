@@ -1,0 +1,23 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName GOST type B
+skinparam defaultFontSize 16
+skinparam roundcorner 0
+skinparam nodesep 42
+skinparam ranksep 110
+title Диаграмма компонентов - TuneBox
+package "Интерфейс JavaFX" <<subsystem>> {
+ component "Главное окно и\nдиалог импорта" as Window
+}
+package "Прикладной слой" <<subsystem>> {
+ component "Сервисы плейлистов, треков,\nпоиска, импорта и экспорта" as Services
+}
+package "Файловые адаптеры" <<subsystem>> {
+ component "Репозиторий JSON" as Repo
+ component "Чтение тегов ID3" as Reader
+}
+Services -le0)- Window : команды приложения
+Repo -le0)- Services : CollectionRepository
+Reader -le0)- Services : AudioTagReader
+@enduml
